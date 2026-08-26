@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boletim de Informações Cadastrais</title>
+  <style>
+    /* Estilos Gerais */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f5f5f5;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    #bicForm {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    /* Título com logo */
+    .header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .header img {
+        height: 80px;
+        margin-right: 20px;
+    }
+
+    .header h1 {
+        color: #2c3e50;
+        font-size: 28px;
+        margin: 0;
+        font-weight: 600;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+    }
+
+    h2 {
+        color: #3498db;
+        font-size: 22px;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #eee;
+        font-weight: 500;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+        border-left: 4px solid #3498db;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 16px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 15px;
+        transition: border 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+        border-color: #3498db;
+        outline: none;
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    }
+
+    textarea {
+        min-height: 80px;
+        resize: vertical;
+    }
+
+    .radio-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .radio-option {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        padding: 8px 15px;
+        border-radius: 20px;
+        border: 1px solid #ddd;
+        transition: all 0.3s;
+    }
+
+    .radio-option:hover {
+        border-color: #3498db;
+        background-color: #f0f8ff;
+    }
+
+    .radio-option input {
+        margin-right: 8px;
+    }
+
+    .radio-option label {
+        margin-bottom: 0;
+        font-weight: normal;
+        cursor: pointer;
+    }
+
+    #gerarResultado {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        display: block;
+        margin: 30px auto 0;
+        font-weight: 500;
+    }
+
+    #gerarResultado:hover {
+        background-color: #2980b9;
+    }
+
+    #result {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: #e8f4fc;
+        border-radius: 5px;
+        border-left: 4px solid #3498db;
+        white-space: pre-wrap;
+    }
+
+    #cad-toolbar button {
+        padding: 8px 12px;
+        margin-right: 5px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    #cad-toolbar button:hover {
+        background-color: #2980b9;
+    }
+
+    /* Estilos para os botões de exportação */
+    #export-buttons {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    #export-buttons button {
+        margin: 0 10px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    #export-buttons button:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+    }
+
+    #exportTxt { background-color: #3498db; color: white; }
+    #exportPdf { background-color: #e74c3c; color: white; }
+    #exportCsv { background-color: #2ecc71; color: white; }
+    #uploadSystem { background-color: #9b59b6; color: white; }
+
+    /* Estilos para os botões de preenchimento rápido */
+    .container-botoes-rapidos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid #3498db;
+    }
+    
+    .btn-rapido {
+        border: none;
+        padding: 8px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .btn-rapido i {
+        font-size: 12px;
+    }
+    
+    .btn-rapido:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .btn-padrao-baixo {
+        background-color: #e74c3c;
+        color: white;
+    }
+    
+    .btn-padrao-normal {
+        background-color: #2ecc71;
+        color: white;
+    }
+    
+    .btn-limpar {
+        background-color: #95a5a6;
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .radio-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            width: 100%;
+        }
+
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .header img {
+            margin-bottom: 10px;
+        }
+        
+        #cad-toolbar button {
+            margin-bottom: 5px;
+        }
+        
+        #export-buttons button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .container-botoes-rapidos {
+            flex-direction: column;
+        }
+        
+        .btn-rapido {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho com logo -->
+  <div class="header">
+    <img src="https://semad.ananindeua.pa.gov.br/ploa_2025/assets/imagens/logo.png" alt="Logo da Prefeitura de Ananindeua">
+    <h1>Secretaria Municipal de Gestão Fazendária</h1>
+  </div>
+
+  <!-- Formulário -->
+  <form id="bicForm">
+    <h1>BOLETIM DE INFORMA&Ccedil;&Otilde;ES CADASTRAIS</h1>
+
+<hr>
+<h2>Localização</h2>
+<button onclick="obterLocalizacao()">Obter Localização Atual</button>
+<p id="info-localizacao">Aguardando localização...</p>
+<input type="hidden" id="localizacao-coordenadas">
+
+<hr>
+<h2>Imagens do Local</h2>
+<input type="file" id="imagens-local" multiple accept="image/*">
+<div id="preview-imagens" style="margin-top: 10px;"></div>
+    
+    <!-- Seção 1 - Protocolo / Memorando -->
+    <h2>Se&ccedil;&atilde;o 1 - Protocolo / Memorando</h2>
+    <div class="form-group"><label for="protocolo_memorando">N&ordm; Protocolo/Memorando:</label> <input id="protocolo_memorando" name="protocolo_memorando" type="text" /></div>
+    <div class="form-group"><label for="data_abertura">Data de Abertura:</label> <input id="data_abertura" name="data_abertura" type="date" /></div>
+    <div class="form-group"><label for="cif">Cadastro de Informação Fiscal - CIF:</label> <input id="cif" name="cif" type="text" /></div>
+    
+    <!-- Seção 2 - Tipo de Serviço -->
+    <h2>Se&ccedil;&atilde;o 2 - Tipo de Servi&ccedil;o</h2>
+    <div class="form-group"><label>Tipo:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="tipo_implantacao" name="tipo_servico" type="radio" value="Implanta&ccedil;&atilde;o" /> <label for="tipo_implantacao">Implanta&ccedil;&atilde;o</label></div>
+    <div class="radio-option"><input id="tipo_alteracao" name="tipo_servico" type="radio" value="Altera&ccedil;&atilde;o" /> <label for="tipo_alteracao">Altera&ccedil;&atilde;o</label></div>
+    <div class="radio-option"><input id="tipo_cancelamento" name="tipo_servico" type="radio" value="Cancelamento" /> <label for="tipo_cancelamento">Cancelamento</label></div>
+    </div>
+    </div>
+    
+    <!-- Seção 3 - Localização Cartográfica -->
+    <h2>Se&ccedil;&atilde;o 3 - Localiza&ccedil;&atilde;o Cartogr&aacute;fica</h2>
+    <div class="form-group"><label for="distrito">Distrito (2 d&iacute;gitos):</label> <input id="distrito" name="distrito" type="text" /></div>
+    <div class="form-group"><label for="quadra">Quadra (3 d&iacute;gitos):</label> <input id="quadra" name="quadra" type="text" /></div>
+    <div class="form-group"><label for="lote">Lote (4 d&iacute;gitos):</label> <input id="lote" name="lote" type="text" /></div>
+    <div class="form-group"><label for="complemento">Complemento (3 d&iacute;gitos):</label> <input id="complemento" name="complemento" type="text" /></div>
+    <div class="form-group"><label for="dv">DV (1 d&iacute;gito):</label> <input id="dv" name="dv" type="text" /></div>
+    
+    <!-- Seção 4 - Localização do Imóvel -->
+    <h2>Se&ccedil;&atilde;o 4 - Localiza&ccedil;&atilde;o do Im&oacute;vel</h2>
+    <div class="form-group"><label for="codigo_logradouro">C&oacute;d. Logradouro:</label> <input id="codigo_logradouro" name="codigo_logradouro" type="text" /></div>
+    <div class="form-group"><label for="tipo_nome_logradouro">Tipo/Nome Logradouro:</label> <input id="tipo_nome_logradouro" name="tipo_nome_logradouro" type="text" /></div>
+    <div class="form-group"><label for="cep">CEP:</label> <input id="cep" name="cep" type="text" /></div>
+    <div class="form-group"><label for="numero_imovel">N&ordm; Im&oacute;vel:</label> <input id="numero_imovel" name="numero_imovel" type="text" /></div>
+    <div class="form-group"><label for="complemento_endereco">Complemento:</label> <input id="complemento_endereco" name="complemento_endereco" type="text" /></div>
+    <div class="form-group"><label for="bairro">Bairro:</label> <input id="bairro" name="bairro" type="text" /></div>
+    <div class="form-group"><label for="referencia">Refer&ecirc;ncia:</label> <input id="referencia" name="referencia" type="text" /></div>
+    
+    <!-- Seção 5 - Proprietário / Titular -->
+    <h2>Se&ccedil;&atilde;o 5 - Propriet&aacute;rio / Titular</h2>
+    <div class="form-group"><label for="nome_proprietario">Nome:</label> <input id="nome_proprietario" name="nome_proprietario" type="text" required /></div>
+    <div class="form-group"><label for="cpf_proprietario">CPF/CNPJ:</label> <input id="cpf_proprietario" name="cpf_proprietario" type="text" /></div>
+    <div class="form-group"><label for="telefone_proprietario">Telefone:</label> <input id="telefone_proprietario" name="telefone_proprietario" type="text" /></div>
+    <div class="form-group"><label for="email_proprietario">Email:</label> <input id="email_proprietario" name="email_proprietario" type="text" /></div>
+    
+    <!-- Seção 6 - Características do Imóvel -->
+    <h2>Se&ccedil;&atilde;o 6 - Caracter&iacute;sticas do Im&oacute;vel</h2>
+    <div class="form-group"><label>Ocup. Lote:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="ocup_nao_construido" name="ocupacao_lote" type="radio" value="N&atilde;o Constru&iacute;do" /> <label for="ocup_nao_construido">N&atilde;o Constru&iacute;do</label></div>
+    <div class="radio-option"><input id="ocup_ruinas" name="ocupacao_lote" type="radio" value="Ru&iacute;nas" /> <label for="ocup_ruinas">Ru&iacute;nas</label></div>
+    <div class="radio-option"><input id="ocup_demolicao" name="ocupacao_lote" type="radio" value="Demoli&ccedil;&atilde;o" /> <label for="ocup_demolicao">Demoli&ccedil;&atilde;o</label></div>
+    <div class="radio-option"><input id="ocup_paralisada" name="ocupacao_lote" type="radio" value="Paralisada" /> <label for="ocup_paralisada">Paralisada</label></div>
+    <div class="radio-option"><input id="ocup_andamento" name="ocupacao_lote" type="radio" value="Andamento" /> <label for="ocup_andamento">Andamento</label></div>
+    <div class="radio-option"><input id="ocup_construido" name="ocupacao_lote" type="radio" value="Constru&iacute;do" /> <label for="ocup_construido">Constru&iacute;do</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Patrim&ocirc;nio:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="patrimonio_publico" name="patrimonio" type="radio" value="P&uacute;blico" /> <label for="patrimonio_publico">P&uacute;blico</label></div>
+    <div class="radio-option"><input id="patrimonio_privado" name="patrimonio" type="radio" value="Privado" /> <label for="patrimonio_privado">Privado</label></div>
+    <div class="radio-option"><input id="patrimonio_religioso" name="patrimonio" type="radio" value="Religioso" /> <label for="patrimonio_religioso">Religioso</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Uso:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="uso_proprio" name="uso" type="radio" value="Pr&oacute;prio" /> <label for="uso_proprio">Pr&oacute;prio</label></div>
+    <div class="radio-option"><input id="uso_alugado" name="uso" type="radio" value="Alugado" /> <label for="uso_alugado">Alugado</label></div>
+    <div class="radio-option"><input id="uso_cedido" name="uso" type="radio" value="Cedido" /> <label for="uso_cedido">Cedido</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Utiliza&ccedil;&atilde;o:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="utilizacao_sem" name="utilizacao" type="radio" value="Ter S/ Uso" /> <label for="utilizacao_sem">Ter S/ Uso</label></div>
+    <div class="radio-option"><input id="utilizacao_residencial" name="utilizacao" type="radio" value="Residencial" /> <label for="utilizacao_residencial">Residencial</label></div>
+    <div class="radio-option"><input id="utilizacao_industrial" name="utilizacao" type="radio" value="Industrial" /> <label for="utilizacao_industrial">Industrial</label></div>
+    <div class="radio-option"><input id="utilizacao_comercial" name="utilizacao" type="radio" value="Comercial" /> <label for="utilizacao_comercial">Comercial</label></div>
+    <div class="radio-option"><input id="utilizacao_ruinas" name="utilizacao" type="radio" value="Ruinas" /> <label for="utilizacao_ruinas">Ruinas</label></div>
+    <div class="radio-option"><input id="utilizacao_latifundio" name="utilizacao" type="radio" value="Latifúndio" /> <label for="utilizacao_latifundio">Latifúndio</label></div>
+    <div class="radio-option"><input id="utilizacao_minifundio" name="utilizacao" type="radio" value="Minifúndio" /> <label for="utilizacao_minifundio">Minifúndio</label></div>
+    <div class="radio-option"><input id="utilizacao_lazer" name="utilizacao" type="radio" value="Lazer" /> <label for="utilizacao_lazer">Lazer</label></div>
+    <div class="radio-option"><input id="utilizacao_cultural" name="utilizacao" type="radio" value="Cultural" /> <label for="utilizacao_cultural">Cultural</label></div>
+    <div class="radio-option"><input id="utilizacao_adm" name="utilizacao" type="radio" value="Adm. Pública" /> <label for="utilizacao_adm">Adm. Pública</label></div>
+    <div class="radio-option"><input id="utilizacao_prest" name="utilizacao" type="radio" value="Prest. Serviço" /> <label for="utilizacao_prest">Prest. Serviço</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Limita&ccedil;&atilde;o (Cerca/Muro):</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="limitacao_nenhum" name="limitacao" type="radio" value="Nenhum" /> <label for="limitacao_nenhum">Nenhum</label></div>
+    <div class="radio-option"><input id="limitacao_cerca" name="limitacao" type="radio" value="Cerca de Madeira" /> <label for="limitacao_cerca">Cerca de Madeira</label></div>
+    <div class="radio-option"><input id="limitacao_aramado" name="limitacao" type="radio" value="Aramado" /> <label for="limitacao_aramado">Aramado</label></div>
+    <div class="radio-option"><input id="limitacao_muro" name="limitacao" type="radio" value="Muro de Alvenaria" /> <label for="limitacao_muro">Muro de Alvenaria</label></div>
+    <div class="radio-option"><input id="limitacao_pre" name="limitacao" type="radio" value="Muro Pré-Moldado" /> <label for="limitacao_pre">Muro Pré-Moldado</label></div>
+    <div class="radio-option"><input id="limitacao_moirao" name="limitacao" type="radio" value="Moirão c/ Arame" /> <label for="limitacao_moirao">Moirão c/ Arame</label></div>
+    <div class="radio-option"><input id="limitacao_alambrado" name="limitacao" type="radio" value="Moirão c/ Alambrado" /> <label for="limitacao_alambrado">Moirão c/ Alambrado</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Pedologia:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="pedologia_alagado" name="pedologia" type="radio" value="Alagado" /> <label for="pedologia_alagado">Alagado</label></div>
+    <div class="radio-option"><input id="pedologia_inundavel" name="pedologia" type="radio" value="Inundável" /> <label for="pedologia_inundavel">Inundável</label></div>
+    <div class="radio-option"><input id="pedologia_rochoso" name="pedologia" type="radio" value="Rochoso" /> <label for="pedologia_rochoso">Rochoso</label></div>
+    <div class="radio-option"><input id="pedologia_argiloso" name="pedologia" type="radio" value="Argiloso" /> <label for="pedologia_argiloso">Argiloso</label></div>
+    <div class="radio-option"><input id="pedologia_arenoso" name="pedologia" type="radio" value="Arenoso" /> <label for="pedologia_arenoso">Arenoso</label></div>
+    <div class="radio-option"><input id="pedologia_misto" name="pedologia" type="radio" value="Misto" /> <label for="pedologia_misto">Misto</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Tempo de Constru&ccedil;&atilde;o:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="tempo_sem" name="tempo_construcao" type="radio" value="Sem Informações" /> <label for="tempo_sem">Sem Informações</label></div>
+    <div class="radio-option"><input id="tempo_novo" name="tempo_construcao" type="radio" value="At&eacute; 5 anos" /> <label for="tempo_novo">At&eacute; 5 anos</label></div>
+    <div class="radio-option"><input id="tempo_6" name="tempo_construcao" type="radio" value="6 a 10 anos" /> <label for="tempo_6">6 a 10 anos</label></div>
+    <div class="radio-option"><input id="tempo_11" name="tempo_construcao" type="radio" value="6 a 20 anos" /> <label for="tempo_11">11 a 20 anos</label></div>
+    <div class="radio-option"><input id="tempo_21" name="tempo_construcao" type="radio" value="21 a 30 anos" /> <label for="tempo_21">21 a 30 anos</label></div>
+    <div class="radio-option"><input id="tempo_31" name="tempo_construcao" type="radio" value="31 a 40 anos" /> <label for="tempo_31">31 a 40 anos</label></div>
+    <div class="radio-option"><input id="tempo_41" name="tempo_construcao" type="radio" value="41 a 50 anos" /> <label for="tempo_41">41 a 50 anos</label></div>
+    <div class="radio-option"><input id="tempo_50" name="tempo_construcao" type="radio" value="Mais de 50 anos" /> <label for="tempo_50">Mais de 50 anos</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Equipamentos Urbanos:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="equip_essenciais" name="equip_urbanos" type="radio" value="Essenciais" /> <label for="equip_essenciais">Essenciais</label></div>
+    <div class="radio-option"><input id="equip_completo" name="equip_urbanos" type="radio" value="Completo" /> <label for="equip_completo">Completo</label></div>
+    <div class="radio-option"><input id="equip_inexistente" name="equip_urbanos" type="radio" value="Inexistente" /> <label for="equip_inexistente">Inexistente</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Situa&ccedil;&atilde;o na Quadra:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="quadra_esquina_3" name="situacao_quadra" type="radio" value="Esquina c/ 3 testadas" /> <label for="quadra_esquina_3">Esquina c/ 3 testadas</label></div>
+    <div class="radio-option"><input id="quadra_esquina_2" name="situacao_quadra" type="radio" value="Esquina c/ 2 testadas" /> <label for="quadra_esquina_2">Esquina c/ 2 testadas</label></div>
+    <div class="radio-option"><input id="normal" name="situacao_quadra" type="radio" value="Normal" /> <label for="normal">Normal</label></div>
+    <div class="radio-option"><input id="normal_2" name="situacao_quadra" type="radio" value="Normal c/ 2 testadas" /> <label for="normal_2">Normal c/ 2 testadas</label></div>
+    <div class="radio-option"><input id="vila_encr" name="situacao_quadra" type="radio" value="Vila/ Encravado" /> <label for="vila_encr">Vila/ Encravado</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Zona:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="zona_residencial" name="zona" type="radio" value="Residencial" /> <label for="zona_residencial">Residencial</label></div>
+    <div class="radio-option"><input id="zona_comercial" name="zona" type="radio" value="Comercial" /> <label for="zona_comercial">Comercial</label></div>
+    <div class="radio-option"><input id="zona_mista" name="zona" type="radio" value="Mista" /> <label for="zona_mista">Mista</label></div>
+    <div class="radio-option"><input id="zona_industrial" name="zona" type="radio" value="Industrial" /> <label for="zona_industrial">Industrial</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Topografia:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="topografia_plana" name="topografia" type="radio" value="Plana" /> <label for="topografia_plana">Plana</label></div>
+    <div class="radio-option"><input id="topografia_aclive" name="topografia" type="radio" value="Aclive" /> <label for="topografia_aclive">Aclive</label></div>
+    <div class="radio-option"><input id="topografia_declive" name="topografia" type="radio" value="Declive" /> <label for="topografia_declive">Declive</label></div>
+    <div class="radio-option"><input id="topografia_irregular" name="topografia" type="radio" value="Irregular" /> <label for="topografia_irregular">Irregular</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Aforamento:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="aforamento_sim" name="aforamento" type="radio" value="Sim" /> <label for="aforamento_sim">Sim</label></div>
+    <div class="radio-option"><input id="aforamento_nao" name="aforamento" type="radio" value="N&atilde;o" /> <label for="aforamento_nao">N&atilde;o</label></div>
+    </div>
+    </div>
+    
+    <!-- Seção 7 - Medidas do Imóvel -->
+    <h2>Se&ccedil;&atilde;o 7 - Medidas do Im&oacute;vel</h2>
+    <div class="form-group"><label for="testada">Testada Principal:</label> <input id="testada" name="testada" type="text" /></div>
+    <div class="form-group"><label for="profundidade">Profundidade:</label> <input id="profundidade" name="profundidade" type="text" /></div>
+    <div class="form-group"><label for="area_terreno">&Aacute;rea do Terreno:</label> <input id="area_terreno" name="area_terreno" type="text" required /></div>
+    <div class="form-group"><label for="area_edif_unidade">&Aacute;rea Edificada Unidade:</label> <input id="area_edif_unidade" name="area_edif_unidade" type="text" /></div>
+    <div class="form-group"><label for="area_total_edificada">&Aacute;rea Total Edificada:</label> <input id="area_total_edificada" name="area_total_edificada" type="text" required /></div>
+    <div class="form-group"><label for="num_pavilhao">N&ordm; do Pavilh&atilde;o:</label> <input id="num_pavilhao" name="num_pavilhao" type="text" /></div>
+    <div class="form-group"><label for="num_unidades">N&ordm; das Unidades:</label> <input id="num_unidades" name="num_unidades" type="text" /></div>
+    
+    <!-- Seção 8 - Informações sobre a Edificação -->
+    <h2>Se&ccedil;&atilde;o 8 - Informa&ccedil;&otilde;es sobre a Edifica&ccedil;&atilde;o</h2>
+    
+    <!-- Botões de preenchimento rápido para os padrões Baixo e Normal -->
+    <div class="container-botoes-rapidos">
+      <button onclick="aplicarPadraoEdificacao('BAIXO')" class="btn-rapido btn-padrao-baixo">
+        <i class="fas fa-layer-group"></i> Padrão Baixo
+      </button>
+      <button onclick="aplicarPadraoEdificacao('NORMAL')" class="btn-rapido btn-padrao-normal">
+        <i class="fas fa-layer-group"></i> Padrão Normal
+      </button>
+    </div>
+    
+    <div class="form-group"><label>Tipo:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="tipo_casa" name="tipo_edificacao" type="radio" value="Casa" /> <label for="tipo_casa">Casa</label></div>
+    <div class="radio-option"><input id="tipo_apartamento" name="tipo_edificacao" type="radio" value="Apartamento" /> <label for="tipo_apartamento">Apartamento</label></div>
+    <div class="radio-option"><input id="tipo_loja" name="tipo_edificacao" type="radio" value="Loja/Sala" /> <label for="tipo_loja">Loja/Sala</label></div>
+    <div class="radio-option"><input id="tipo_galpao" name="tipo_edificacao" type="radio" value="Galp&atilde;o" /> <label for="tipo_galpao">Galp&atilde;o</label></div>
+    <div class="radio-option"><input id="tipo_telheiro" name="tipo_edificacao" type="radio" value="Telheiro" /> <label for="tipo_telheiro">Telheiro</label></div>
+    <div class="radio-option"><input id="tipo_galpao_ind" name="tipo_edificacao" type="radio" value="Galp&atilde;o Industrial" /> <label for="tipo_galpao_ind">Galp&atilde;o Industrial</label></div>
+    <div class="radio-option"><input id="tipo_especial" name="tipo_edificacao" type="radio" value="Especial" /> <label for="tipo_especial">Especial</label></div>
+    <div class="radio-option"><input id="tipo_estacionamento" name="tipo_edificacao" type="radio" value="Estacionamento" /> <label for="tipo_estacionamento">Estacionamento</label></div>
+    </div>
+    </div>
+    
+    <!-- Subseção Esquadrias -->
+    <div class="form-group"><label>Esquadrias:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="esquadria_sem" checked="checked" name="tipo_esquadria" type="radio" value="Sem" /> <label for="esquadria_sem">Sem</label></div>
+    <div class="radio-option"><input id="esquadria_madeira" name="tipo_esquadria" type="radio" value="Madeira" /> <label for="esquadria_madeira">Madeira</label></div>
+    <div class="radio-option"><input id="esquadria_ferro" name="tipo_esquadria" type="radio" value="Ferro" /> <label for="esquadria_ferro">Ferro</label></div>
+    <div class="radio-option"><input id="esquadria_aluminio" name="tipo_esquadria" type="radio" value="Alum&iacute;nio" /> <label for="esquadria_aluminio">Alum&iacute;nio</label></div>
+    <div class="radio-option"><input id="esquadria_especial" name="tipo_esquadria" type="radio" value="Especial" /> <label for="esquadria_especial">Especial</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Garagem:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="garagem_sim" name="garagem" type="radio" value="Sim" /> <label for="garagem_sim">Sim</label></div>
+    <div class="radio-option"><input id="garagem_nao" name="garagem" type="radio" value="N&atilde;o" /> <label for="garagem_nao">N&atilde;o</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Alinhamento:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="alinhamento_alinhada" checked="checked" name="tipo_alinhamento" type="radio" value="Alinhada" /> <label for="alinhamento_alinhada">Alinhada</label></div>
+    <div class="radio-option"><input id="alinhamento_recuada" name="tipo_alinhamento" type="radio" value="Recuada" /> <label for="alinhamento_recuada">Recuada</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Situa&ccedil;&atilde;o Unidade Constru&iacute;da:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="situacao_frente" checked="checked" name="tipo_situacao" type="radio" value="Frente" /> <label for="situacao_frente">Frente</label></div>
+    <div class="radio-option"><input id="situacao_fundos" name="tipo_situacao" type="radio" value="Fundos" /> <label for="situacao_fundos">Fundos</label></div>
+    <div class="radio-option"><input id="situacao_galeria" name="tipo_situacao" type="radio" value="Galeria" /> <label for="situacao_galeria">Galeria</label></div>
+    </div>
+    </div>
+    <div class="form-group"><label>Forro:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="forro_sem" checked="checked" name="tipo_forro" type="radio" value="Sem" /> <label for="forro_sem">Sem</label></div>
+    <div class="radio-option"><input id="forro_madeira" name="tipo_forro" type="radio" value="Madeira" /> <label for="forro_madeira">Madeira</label></div>
+    <div class="radio-option"><input id="forro_gesso" name="tipo_forro" type="radio" value="Gesso" /> <label for="forro_gesso">Gesso</label></div>
+    <div class="radio-option"><input id="forro_laje" name="tipo_forro" type="radio" value="Laje" /> <label for="forro_laje">Laje</label></div>
+    <div class="radio-option"><input id="forro_aglomerado" name="tipo_forro" type="radio" value="Chapas Aglomeradas" /> <label for="forro_aglomerado">Chapas Aglomeradas</label></div>
+    <div class="radio-option"><input id="forro_especial" name="tipo_forro" type="radio" value="Especial" /> <label for="forro_especial">Especial</label></div>
+    <div class="radio-option"><input id="forro_PVC" checked="checked" name="tipo_forro" type="radio" value="PVC" /> <label for="forro_PVC">PVC</label></div>
+    </div>
+    </div>
+
+    <div class="form-group">
+        <label>Vidros:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="vidros_sem" name="tipo_vidros" value="Sem" checked> <label for="vidros_sem">Sem</label></div>
+            <div class="radio-option"><input type="radio" id="vidros_comum" name="tipo_vidros" value="Comum"> <label for="vidros_comum">Comum</label></div>
+            <div class="radio-option"><input type="radio" id="vidros_vitrais" name="tipo_vidros" value="Vitrais"> <label for="vidros_vitrais">Vitrais</label></div>
+            <div class="radio-option"><input type="radio" id="vidros_fume" name="tipo_vidros" value="Fumê"> <label for="vidros_fume">Fumê</label></div>
+            <div class="radio-option"><input type="radio" id="vidros_blindex" name="tipo_vidros" value="Blindex"> <label for="vidros_blindex">Blindex</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Ocupação:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="ocupacao_ocupado" name="tipo_ocupacao" value="Ocupado" checked> <label for="ocupacao_ocupado">Ocupado</label></div>
+            <div class="radio-option"><input type="radio" id="ocupacao_desocupado" name="tipo_ocupacao" value="Desocupado"> <label for="ocupacao_desocupado">Desocupado</label></div>
+            <div class="radio-option"><input type="radio" id="ocupacao_fechado" name="tipo_ocupacao" value="Fechado"> <label for="ocupacao_fechado">Fechado</label></div>
+        </div>
+    </div>
+    <div class="form-group"><label>Piscina:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="piscina_sim" name="piscina" type="radio" value="Sim" /> <label for="piscina_sim">Sim</label></div>
+    <div class="radio-option"><input id="piscina_nao" name="piscina" type="radio" value="N&atilde;o" /> <label for="piscina_nao">N&atilde;o</label></div>
+    </div>
+    </div>
+    <div class="form-group">
+        <label>Estado de Conservação:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="conservacao_sem" name="tipo_conservacao" value="Sem" checked> <label for="conservacao_sem">Sem</label></div>
+            <div class="radio-option"><input type="radio" id="conservacao_otima" name="tipo_conservacao" value="Nova/Ótima"> <label for="conservacao_otima">Nova/Ótima</label></div>
+            <div class="radio-option"><input type="radio" id="conservacao_bom" name="tipo_conservacao" value="Bom"> <label for="conservacao_bom">Bom</label></div>
+            <div class="radio-option"><input type="radio" id="conservacao_regular" name="tipo_conservacao" value="Regular"> <label for="conservacao_regular">Regular</label></div>
+            <div class="radio-option"><input type="radio" id="conservacao_mau" name="tipo_conservacao" value="Mau"> <label for="conservacao_mau">Mau</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Situação:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="situacao_isolada" name="tipo_situacao" value="Isolada" checked> <label for="situacao_isolada">Isolada</label></div>
+            <div class="radio-option"><input type="radio" id="situacao_conjugada" name="tipo_situacao" value="Conjugada"> <label for="situacao_conjugada">Conjugada</label></div>
+            <div class="radio-option"><input type="radio" id="situacao_geminada" name="tipo_situacao" value="Geminada"> <label for="situacao_geminada">Geminada</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Estrutura:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="estrutura_sem" name="tipo_estrutura" value="Sem" checked> <label for="estrutura_sem">Sem</label></div>
+            <div class="radio-option"><input type="radio" id="estrutura_alvenaria" name="tipo_estrutura" value="Alvenaria"> <label for="estrutura_alvenaria">Alvenaria</label></div>
+            <div class="radio-option"><input type="radio" id="estrutura_madeira" name="tipo_estrutura" value="Madeira"> <label for="estrutura_madeira">Madeira</label></div>
+            <div class="radio-option"><input type="radio" id="estrutura_metalica" name="tipo_estrutura" value="Metálica"> <label for="estrutura_metalica">Metálica</label></div>
+            <div class="radio-option"><input type="radio" id="estrutura_concreto" name="tipo_estrutura" value="Concreto"> <label for="estrutura_concreto">Concreto</label></div>
+            <div class="radio-option"><input type="radio" id="estrutura_taipa" name="tipo_estrutura" value="Taipa"> <label for="estrutura_taipa">Taipa</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Acabamento Interno:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="acabamento_interno_sem" name="tipo_acabamento_interno" value="Sem" checked> <label for="acabamento_interno_sem">Sem</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_interno_caiacao" name="tipo_acabamento_interno" value="Caiação"> <label for="acabamento_interno_caiacao">Caiação</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_interno_ceramico" name="tipo_acabamento_interno" value="Material Cerâmico"> <label for="acabamento_interno_ceramico">Material Cerâmico</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_interno_impermeavel" name="tipo_acabamento_interno" value="Pintura Impermeável"> <label for="acabamento_interno_impermeavel">Pintura Impermeável</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_interno_madeira" name="tipo_acabamento_interno" value="Madeira"> <label for="acabamento_interno_madeira">Madeira</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_interno_especial" name="tipo_acabamento_interno" value="Especial"> <label for="acabamento_interno_especial">Especial</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Acabamento Externo:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="acabamento_externo_sem" name="tipo_acabamento_externo" value="Sem" checked> <label for="acabamento_externo_sem">Sem</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_externo_caiacao" name="tipo_acabamento_externo" value="Caiação"> <label for="acabamento_externo_caiacao">Caiação</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_externo_ceramico" name="tipo_acabamento_externo" value="Material Cerâmico"> <label for="acabamento_externo_ceramico">Material Cerâmico</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_externo_ceramica_gail" name="tipo_acabamento_externo" value="Cerâmica Gail"> <label for="acabamento_externo_ceramica_gail">Cerâmica Gail</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_externo_madeira" name="tipo_acabamento_externo" value="Madeira"> <label for="acabamento_externo_madeira">Madeira</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_externo_metálica" name="tipo_acabamento_externo" value="Metálica"> <label for="acabamento_externo_metálica">Metálica</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_externo_pintura" name="tipo_acabamento_externo" value="Pintura"> <label for="acabamento_externo_pintura">Pintura</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_externo_especial" name="tipo_acabamento_externo" value="Especial"> <label for="acabamento_externo_especial">Especial</label></div>
+            <div class="radio-option"><input type="radio" id="acabamento_externo_pedras_nobres" name="tipo_acabamento_externo" value="Pedras Nobres"> <label for="acabamento_externo_pedras_nobres">Pedras Nobres</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Cobertura:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="cobertura_sem" name="tipo_cobertura" value="Sem" checked> <label for="cobertura_sem">Sem</label></div>
+            <div class="radio-option"><input type="radio" id="cobertura_palha_zinco_madeira" name="tipo_cobertura" value="Palha/Zinco/Madeira"> <label for="cobertura_palha_zinco_madeira">Palha/Zinco/Madeira</label></div>
+            <div class="radio-option"><input type="radio" id="cobertura_telha_amianto" name="tipo_cobertura" value="Telha Amianto"> <label for="cobertura_telha_amianto">Telha Amianto</label></div>
+            <div class="radio-option"><input type="radio" id="cobertura_telha_barro" name="tipo_cobertura" value="Telha Barro"> <label for="cobertura_telha_barro">Telha Barro</label></div>
+            <div class="radio-option"><input type="radio" id="cobertura_laje" name="tipo_cobertura" value="Laje"> <label for="cobertura_laje">Laje</label></div>
+            <div class="radio-option"><input type="radio" id="cobertura_especial" name="tipo_cobertura" value="Especial"> <label for="cobertura_especial">Especial</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Instalação Sanitária:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="sanitario_sem" name="tipo_sanitario" value="Sem" checked> <label for="sanitario_sem">Sem</label></div>
+            <div class="radio-option"><input type="radio" id="sanitario_externa" name="tipo_sanitario" value="Externa"> <label for="sanitario_externa">Externa</label></div>
+            <div class="radio-option"><input type="radio" id="sanitario_interna_simples" name="tipo_sanitario" value="Interna Simples"> <label for="sanitario_interna_simples">Interna Simples</label></div>
+            <div class="radio-option"><input type="radio" id="sanitario_mais_internas" name="tipo_sanitario" value="Mais de uma Interna"> <label for="sanitario_mais_internas">Mais de uma Interna</label></div>
+            <div class="radio-option"><input type="radio" id="sanitario_interna_completa" name="tipo_sanitario" value="Interna Completa"> <label for="sanitario_interna_completa">Interna Completa</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Piso:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="piso_sem" name="tipo_piso" value="Sem" checked> <label for="piso_sem">Sem</label></div>
+            <div class="radio-option"><input type="radio" id="piso_terra_batida" name="tipo_piso" value="Terra Batida"> <label for="piso_terra_batida">Terra Batida</label></div>
+            <div class="radio-option"><input type="radio" id="piso_cimento" name="tipo_piso" value="Cimento"> <label for="piso_cimento">Cimento</label></div>
+            <div class="radio-option"><input type="radio" id="piso_mosaico" name="tipo_piso" value="Mosaico"> <label for="piso_mosaico">Mosaico</label></div>
+            <div class="radio-option"><input type="radio" id="piso_tabuas" name="tipo_piso" value="Tábuas"> <label for="piso_tabuas">Tábuas</label></div>
+            <div class="radio-option"><input type="radio" id="piso_taco" name="tipo_piso" value="Taco"> <label for="piso_taco">Taco</label></div>
+            <div class="radio-option"><input type="radio" id="piso_plastico" name="tipo_piso" value="Material Plástico"> <label for="piso_plastico">Material Plástico</label></div>
+            <div class="radio-option"><input type="radio" id="piso_ceramica_popular" name="tipo_piso" value="Cerâmica Popular"> <label for="piso_ceramica_popular">Cerâmica Popular</label></div>
+            <div class="radio-option"><input type="radio" id="piso_ceramica_especial" name="tipo_piso" value="Cerâmica Especial"> <label for="piso_ceramica_especial">Cerâmica Especial</label></div>
+            <div class="radio-option"><input type="radio" id="piso_pedras_nobres" name="tipo_piso" value="Pedras Nobres"> <label for="piso_pedras_nobres">Pedras Nobres</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Instalação Elétrica:</label>
+        <div class="radio-group">
+            <div class="radio-option">
+                <input type="radio" id="instalacao_eletrica_sem" name="tipo_instalacao_eletrica" value="Sem" checked> 
+                <label for="instalacao_eletrica_sem">Sem</label>
+            </div>
+            <div class="radio-option">
+                <input type="radio" id="instalacao_eletrica_aparente" name="tipo_instalacao_eletrica" value="Aparente"> 
+                <label for="instalacao_eletrica_aparente">Aparente</label>
+            </div>
+            <div class="radio-option">
+                <input type="radio" id="instalacao_eletrica_embutida" name="tipo_instalacao_eletrica" value="Embutida"> 
+                <label for="instalacao_eletrica_embutida">Embutida</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção 9 - Informações do Logradouro -->
+    <h2>Se&ccedil;&atilde;o 9 - Informa&ccedil;&otilde;es do Logradouro</h2>
+    <div class="form-group"><label>Esgoto:</label>
+    <div class="radio-group">
+    <div class="radio-option"><input id="esgoto_fossa" name="esgoto" type="radio" value="Fossa/Sumidouro" /> <label for="esgoto_fossa">Fossa/Sumidouro</label></div>
+    <div class="radio-option"><input id="esgoto_rede" name="esgoto" type="radio" value="Rede P&uacute;blica" /> <label for="esgoto_rede">Rede P&uacute;blica</label></div>
+    </div>
+    </div>
+
+    <div class="form-group">
+        <label>Água:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="agua_poco" name="tipo_agua" value="Poço" checked> <label for="agua_poco">Poço</label></div>
+            <div class="radio-option"><input type="radio" id="agua_rede" name="tipo_agua" value="Rede Pública"> <label for="agua_rede">Rede Pública</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Telecom:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="telecom_sim" name="tipo_telecom" value="Sim" checked> <label for="telecom_sim">Sim</label></div>
+            <div class="radio-option"><input type="radio" id="telecom_nao" name="tipo_telecom" value="Não"> <label for="telecom_nao">Não</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Energia Elétrica:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="energia_sim" name="tipo_energia" value="Sim" checked> <label for="energia_sim">Sim</label></div>
+            <div class="radio-option"><input type="radio" id="energia_nao" name="tipo_energia" value="Não"> <label for="energia_nao">Não</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Conduta Acessível:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="conduta_sim" name="tipo_conduta" value="Sim" checked> <label for="conduta_sim">Sim</label></div>
+            <div class="radio-option"><input type="radio" id="conduta_nao" name="tipo_conduta" value="Não"> <label for="conduta_nao">Não</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Coleta de Lixo:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="lixo_sim" name="tipo_lixo" value="Sim" checked> <label for="lixo_sim">Sim</label></div>
+            <div class="radio-option"><input type="radio" id="lixo_nao" name="tipo_lixo" value="Não"> <label for="lixo_nao">Não</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Arborização:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="arborizacao_sim" name="tipo_arborizacao" value="Sim" checked> <label for="arborizacao_sim">Sim</label></div>
+            <div class="radio-option"><input type="radio" id="arborizacao_nao" name="tipo_arborizacao" value="Não"> <label for="arborizacao_nao">Não</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Guias/Sarjetas:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="Guias/Sarjetas_sim" name="tipo_Guias/Sarjetas" value="Sim" checked> <label for="Guias/Sarjetas_sim">Sim</label></div>
+            <div class="radio-option"><input type="radio" id="Guias/Sarjetas_nao" name="tipo_Guias/Sarjetas" value="Não"> <label for="Guias/Sarjetas_nao">Não</label></div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Sistema Viário:</label>
+        <div class="radio-group">
+            <div class="radio-option"><input type="radio" id="viario_terra" name="tipo_viario" value="Terras" checked> <label for="viario_terra">Terra</label></div>
+            <div class="radio-option"><input type="radio" id="viario_asfalto" name="tipo_viario" value="Massa Asfáltica"> <label for="viario_asfalto">Massa Asfáltica</label></div>
+            <div class="radio-option"><input type="radio" id="viario_concreto" name="tipo_viario" value="Concreto Asfáltico"> <label for="viario_concreto">Concreto Asfáltico</label></div>
+            <div class="radio-option"><input type="radio" id="viario_natural" name="tipo_viario" value="Leito Natural"> <label for="viario_natural">Leito Natural</label></div>
+            <div class="radio-option"><input type="radio" id="viario_revestimento" name="tipo_viario" value="Revestimento Primário"> <label for="viario_revestimento">Revestimento Primário</label></div>
+            <div class="radio-option"><input type="radio" id="viario_poliedro" name="tipo_viario" value="Poliedro/Blokret"> <label for="viario_poliedro">Poliedro/Blokret</label></div>
+            <div class="radio-option"><input type="radio" id="viario_estiva" name="tipo_viario" value="Estiva"> <label for="viario_estiva">Estiva</label></div>
+        </div>
+    </div>
+    
+    <!-- Seção 10 - Responsável Técnico -->
+    <h2>Seção 10 - Responsável Técnico</h2>
+    <div class="form-group">
+      <label for="nome_responsavel">Nome/Rubrica:</label>
+      <textarea id="nome_responsavel" name="nome_responsavel"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="matricula_responsavel">Matrícula:</label>
+      <input id="matricula_responsavel" name="matricula_responsavel" type="text" />
+    </div>
+    <div class="form-group">
+      <label for="data_medicao">Data Medição:</label>
+      <input id="data_medicao" name="data_medicao" type="date" />
+    </div>
+    <div class="form-group">
+      <label for="padrao_construcao">Padrão de construção:</label>
+      <input id="padrao_construcao" name="padrao_construcao" type="text" />
+    </div>
+    <div class="form-group">
+      <label for="matricula_imovel">Matrícula do imóvel:</label>
+      <input id="matricula_imovel" name="matricula_imovel" type="text" />
+    </div>
+        
+    
+    <!-- Seção 11 - Editor de Croqui -->
+    <h2>Seção 11 - Editor de Croqui</h2>
+    <div class="form-group">
+      <div id="cad-toolbar" style="margin-bottom: 10px;">
+        <button type="button" onclick="setTool('select')">Selecionar (V)</button>
+        <button type="button" onclick="setTool('line')">Linha Reta (L)</button>
+        <button type="button" onclick="setTool('freehand')">Mão Livre (M)</button>
+        <button type="button" onclick="setTool('rectangle')">Retângulo (R)</button>
+        <button type="button" onclick="setTool('circle')">Círculo (C)</button>
+        <button type="button" onclick="setTool('text')">Texto (T)</button>
+        <button type="button" onclick="limparCanvas()">Limpar Tudo</button>
+        
+        <span style="margin-left: 15px;">Cor:</span>
+        <input type="color" id="colorPicker" value="#000000" onchange="setColor(this.value)" class="color-picker">
+        
+        <span style="margin-left: 15px;">Espessura:</span>
+        <select onchange="setStrokeWidth(this.value)" style="padding: 4px;">
+          <option value="1">Fina</option>
+          <option value="2" selected>Média</option>
+          <option value="3">Grossa</option>
+          <option value="5">Muito Grossa</option>
+        </select>
+      </div>
+      <canvas id="cad-canvas" width="600" height="400" style="border:1px solid #ccc;"></canvas>
+    </div>
+
+    <button id="gerarResultado" type="button">Gerar Resultado Completo</button>
+  </form>
+
+  <div id="result"></div>
+
+  <div id="export-buttons" style="margin-top: 20px; text-align: center; display: none;">
+    <button id="exportTxt" type="button">Baixar TXT</button>
+    <button id="exportPdf" type="button">Baixar PDF</button>
+    <button id="exportCsv" type="button">Baixar CSV</button>
+    <button id="uploadSystem" type="button">Enviar para o Sistema</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  
+  <script>
+    // Configuração do OpenWebCAD
+    const canvas = new fabric.Canvas('cad-canvas', {
+      backgroundColor: '#ffffff',
+      selection: true,
+      preserveObjectStacking: true
+    });
+
+    let isDrawing = false;
+    let currentTool = 'select';
+    let tempObject = null;
+    let startPoint = null;
+    let currentColor = '#000000';
+    let strokeWidth = 2;
+
+    // Ferramentas básicas
+    function setTool(tool) {
+      currentTool = tool;
+      canvas.isDrawingMode = false;
+      canvas.selection = (tool === 'select');
+      
+      if (tool === 'line' || tool === 'freehand') {
+        canvas.isDrawingMode = true;
+        if (tool === 'freehand') {
+          canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+          canvas.freeDrawingBrush.width = strokeWidth;
+          canvas.freeDrawingBrush.color = currentColor;
+        } else {
+          canvas.isDrawingMode = false;
+        }
+      }
+      
+      canvas.defaultCursor = tool === 'select' ? 'default' : 'crosshair';
+    }
+
+    function setColor(color) {
+      currentColor = color;
+      document.getElementById('colorPicker').value = color;
+      if (currentTool === 'freehand') {
+        canvas.freeDrawingBrush.color = color;
+      }
+    }
+
+    function setStrokeWidth(width) {
+      strokeWidth = width;
+      if (currentTool === 'freehand') {
+        canvas.freeDrawingBrush.width = width;
+      }
+    }
+
+    // Manipuladores de eventos
+    canvas.on('mouse:down', function(options) {
+      const pointer = canvas.getPointer(options.e);
+      startPoint = pointer;
+
+      if (currentTool === 'rectangle') {
+        isDrawing = true;
+        tempObject = new fabric.Rect({
+          left: pointer.x,
+          top: pointer.y,
+          width: 1,
+          height: 1,
+          fill: 'transparent',
+          stroke: currentColor,
+          strokeWidth: strokeWidth
+        });
+        canvas.add(tempObject);
+      }
+
+      if (currentTool === 'circle') {
+        isDrawing = true;
+        tempObject = new fabric.Circle({
+          left: pointer.x,
+          top: pointer.y,
+          radius: 1,
+          fill: 'transparent',
+          stroke: currentColor,
+          strokeWidth: strokeWidth
+        });
+        canvas.add(tempObject);
+      }
+
+      if (currentTool === 'line') {
+        isDrawing = true;
+        tempObject = new fabric.Line([pointer.x, pointer.y, pointer.x, pointer.y], {
+          stroke: currentColor,
+          strokeWidth: strokeWidth,
+          selectable: true
+        });
+        canvas.add(tempObject);
+      }
+
+      if (currentTool === 'text') {
+        const text = new fabric.IText('', {
+          left: pointer.x,
+          top: pointer.y,
+          fontSize: 16,
+          fill: currentColor,
+          fontFamily: 'Arial',
+          hasControls: true
+        });
+        canvas.add(text);
+        text.enterEditing();
+        text.selectAll();
+      }
+    });
+
+    canvas.on('mouse:move', function(options) {
+      if (!isDrawing || !tempObject) return;
+      const pointer = canvas.getPointer(options.e);
+
+      if (currentTool === 'rectangle' && tempObject.type === 'rect') {
+        tempObject.set({
+          width: Math.abs(pointer.x - tempObject.left),
+          height: Math.abs(pointer.y - tempObject.top)
+        });
+      }
+
+      if (currentTool === 'circle' && tempObject.type === 'circle') {
+        const radius = Math.sqrt(
+          Math.pow(pointer.x - tempObject.left, 2) +
+          Math.pow(pointer.y - tempObject.top, 2)
+        );
+        tempObject.set({ radius });
+      }
+
+      if (currentTool === 'line' && tempObject.type === 'line') {
+        tempObject.set({
+          x2: pointer.x,
+          y2: pointer.y
+        });
+      }
+
+      canvas.renderAll();
+    });
+
+    canvas.on('mouse:up', function() {
+      isDrawing = false;
+      tempObject = null;
+      startPoint = null;
+    });
+
+    function limparCanvas() {
+      if (confirm('Tem certeza que deseja limpar todo o desenho?')) {
+        canvas.clear();
+        canvas.backgroundColor = '#ffffff';
+      }
+    }
+
+    // Função para formatar o nome do arquivo
+    function getNomeArquivo(tipo) {
+      const nomeProprietario = document.getElementById('nome_proprietario').value;
+      
+      // Formatação do nome para ser válido em sistemas de arquivos
+      const nomeFormatado = nomeProprietario
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // Remove acentos
+          .replace(/[^a-zA-Z0-9\s]/g, '') // Remove caracteres especiais
+          .replace(/\s+/g, '_') // Substitui espaços por underscore
+          .toLowerCase()
+          .substring(0, 50); // Limita o tamanho
+      
+      const dataAtual = new Date().toISOString().split('T')[0];
+      
+      return `bic_${nomeFormatado || 'relatorio'}_${dataAtual}_${tipo}`;
+    }
+
+    // Padrões de preenchimento rápido baseados nas fotos
+    const padroesEdificacao = {
+      BAIXO: {
+        tipo_edificacao: "Casa",
+        tipo_estrutura: "Alvenaria Madeira",
+        tipo_acabamento_externo: "Caiação",
+        tipo_acabamento_interno: "Caiação",
+        tipo_instalacao_eletrica: "Sem",
+        tipo_situacao: "Frente",
+        tipo_forro: "Sem",
+        tipo_esquadria: "Madeira",
+        tipo_sanitario: "Sem informação",
+        tipo_utilizacao: "Residencial",
+        tipo_alinhamento: "Alinhada",
+        tipo_cobertura: "Telha Amianto",
+        tipo_conservacao: "Regular",
+        tipo_piso: "Sem informação",
+        tipo_ocupacao: "Desocupado",
+        padrao_construcao: "Baixo",
+        situacao_edificacao: "Isolada"
+      },
+      NORMAL: {
+        tipo_edificacao: "Casa",
+        tipo_estrutura: "Alvenaria",
+        tipo_acabamento_externo: "Pintura",
+        tipo_acabamento_interno: "Material Cerâmico",
+        tipo_instalacao_eletrica: "Embutida",
+        tipo_situacao: "Frente",
+        tipo_forro: "Madeira",
+        tipo_esquadria: "Madeira",
+        tipo_sanitario: "Interna Simples",
+        tipo_utilizacao: "Residencial",
+        tipo_alinhamento: "Alinhada",
+        tipo_cobertura: "Telha Amianto",
+        tipo_conservacao: "Nova/Ótima",
+        tipo_piso: "Cerâmica Popular",
+        tipo_ocupacao: "Ocupado",
+        padrao_construcao: "Normal",
+        situacao_edificacao: "Isolada"
+      }
+    };
+
+    // Função para aplicar os padrões de preenchimento rápido
+    function aplicarPadraoEdificacao(padrao) {
+      if (confirm(`Deseja aplicar o padrão ${padrao} à edificação?`)) {
+        const dadosPadrao = padroesEdificacao[padrao];
+        
+        for (const [campo, valor] of Object.entries(dadosPadrao)) {
+          // Para campos de radio/checkbox
+          const radio = document.querySelector(`input[name="${campo}"][value="${valor}"]`);
+          if (radio) {
+            radio.checked = true;
+            // Atualiza visual do radio selecionado
+            const grupo = radio.closest('.radio-group');
+            if (grupo) {
+              grupo.querySelectorAll('.radio-option').forEach(opt => {
+                opt.style.backgroundColor = opt.querySelector('input').checked ? '#e3f2fd' : '';
+                opt.style.borderColor = opt.querySelector('input').checked ? '#3498db' : '';
+              });
+            }
+            continue;
+          }
+          
+          // Para campos de texto/select
+          const input = document.querySelector(`[name="${campo}"]`);
+          if (input && input.type !== 'radio' && input.type !== 'checkbox') {
+            input.value = valor;
+          }
+        }
+        
+        alert(`Padrão ${padrao} aplicado com sucesso!`);
+      }
+    }
+
+// Geração do relatório
+document.getElementById("gerarResultado").addEventListener("click", function() {
+  const form = document.getElementById("bicForm");
+  const resultDiv = document.getElementById("result");
+  const exportButtons = document.getElementById("export-buttons");
+
+  // Verifica se o nome do proprietário foi preenchido
+  if (!document.getElementById('nome_proprietario').value) {
+    alert("Por favor, preencha o nome do proprietário antes de gerar o relatório.");
+    return;
+  }
+
+  let dados = {};
+  const inputs = form.querySelectorAll("input, textarea, select");
+
+  inputs.forEach(input => {
+    if ((input.type === "radio" && input.checked) || input.type !== "radio") {
+      if (input.name && input.value) {
+        dados[input.name] = input.value;
+      }
+    }
+  });
+
+  // Gera a imagem do canvas como base64
+  const imagemDesenho = canvas.toDataURL("image/png");
+  
+  // Obtém as imagens carregadas
+  const imagensInput = document.getElementById('imagens-local');
+  const imagensBase64 = [];
+  if (imagensInput.files.length > 0) {
+    for (let i = 0; i < imagensInput.files.length; i++) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        imagensBase64.push(e.target.result);
+      };
+      reader.readAsDataURL(imagensInput.files[i]);
+    }
+  }
+
+  // Monta o HTML com os dados
+  let html = `<h3>BOLETIM DE INFORMAÇÕES CADASTRAIS</h3>`;
+  html += `<h4>Proprietário: ${document.getElementById('nome_proprietario').value}</h4>`;
+  html += '<div style="line-height:1.8;">';
+  
+  // Adiciona todos os campos, incluindo a localização no lugar correto
+  for (const [chave, valor] of Object.entries(dados)) {
+    const label = chave.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+    
+    // Pula o campo de coordenadas que será tratado separadamente
+    if (chave === 'localizacao-coordenadas') continue;
+    
+    html += `<p><strong>${label}:</strong> ${valor}</p>`;
+    
+    // Insere a localização após o bairro
+    if (chave === 'bairro' && document.getElementById('localizacao-coordenadas').value) {
+      html += `<p><strong>Localização:</strong> ${document.getElementById('localizacao-coordenadas').value}</p>`;
+    }
+  }
+  
+  // Adiciona a localização se não foi adicionada antes (caso bairro não esteja preenchido)
+  if (document.getElementById('localizacao-coordenadas').value && !dados['bairro']) {
+    html += `<p><strong>Localização:</strong> ${document.getElementById('localizacao-coordenadas').value}</p>`;
+  }
+  
+  html += '</div>';
+
+  // Adiciona imagem do desenho
+  html += `<h3>Croqui Técnico:</h3><img src="${imagemDesenho}" style="max-width:100%; border:1px solid #ccc;" alt="Desenho">`;
+
+  resultDiv.innerHTML = html;
+  exportButtons.style.display = 'block';
+
+  // Armazena os dados para exportação
+  window.currentReportData = {
+    dados: dados,
+    imagem: imagemDesenho,
+    imagens: imagensBase64,
+    localizacao: document.getElementById('localizacao-coordenadas').value,
+    html: html,
+    nomeProprietario: document.getElementById('nome_proprietario').value
+  };
+});
+
+    // Exportar TXT
+    document.getElementById("exportTxt").addEventListener("click", function() {
+      if (!window.currentReportData) {
+        alert("Gere o relatório primeiro antes de exportar.");
+        return;
+      }
+      
+      const data = window.currentReportData;
+      let txtContent = "BOLETIM DE INFORMAÇÕES CADASTRAIS\n\n";
+      txtContent += `Proprietário: ${data.nomeProprietario}\n\n`;
+      
+      for (const [chave, valor] of Object.entries(data.dados)) {
+        const label = chave.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        txtContent += `${label}: ${valor}\n`;
+      }
+      
+      txtContent += "\nCroqui Técnico: Ver arquivo PDF para visualização do desenho";
+      
+      const blob = new Blob([txtContent], {type: "text/plain;charset=utf-8"});
+      saveAs(blob, getNomeArquivo("relatorio") + ".txt");
+    });
+
+    // Exportar CSV
+    document.getElementById("exportCsv").addEventListener("click", function() {
+      if (!window.currentReportData) {
+        alert("Gere o relatório primeiro antes de exportar.");
+        return;
+      }
+      
+      const data = window.currentReportData;
+      let csvContent = "Campo,Valor\n";
+      csvContent += `"Proprietário","${data.nomeProprietario}"\n`;
+      
+      for (const [chave, valor] of Object.entries(data.dados)) {
+        const label = chave.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        csvContent += `"${label}","${valor}"\n`;
+      }
+      
+      csvContent += `"Croqui Técnico","Ver arquivo PDF para visualização do desenho"`;
+      
+      const blob = new Blob([csvContent], {type: "text/csv;charset=utf-8"});
+      saveAs(blob, getNomeArquivo("dados") + ".csv");
+    });
+
+// Exportar PDF
+document.getElementById("exportPdf").addEventListener("click", function() {
+  if (!window.currentReportData) {
+    alert("Gere o relatório primeiro antes de exportar.");
+    return;
+  }
+  
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const data = window.currentReportData;
+  
+  // Adiciona título
+  doc.setFontSize(18);
+  doc.text("BOLETIM DE INFORMAÇÕES CADASTRAIS", 105, 15, { align: 'center' });
+  doc.setFontSize(14);
+  doc.text(`Proprietário: ${data.nomeProprietario}`, 105, 25, { align: 'center' });
+  
+  // Adiciona dados
+  doc.setFontSize(12);
+  let yPosition = 40;
+  
+  for (const [chave, valor] of Object.entries(data.dados)) {
+    const label = chave.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+    
+    if (yPosition > 270) {
+      doc.addPage();
+      yPosition = 20;
+    }
+    
+    // Quebra de linha para valores longos
+    const lines = doc.splitTextToSize(`${label}: ${valor}`, 180);
+    doc.text(lines, 15, yPosition);
+    yPosition += (lines.length * 7);
+    
+    // Insere a localização após o bairro
+    if (chave === 'bairro' && data.localizacao) {
+      if (yPosition > 270) {
+        doc.addPage();
+        yPosition = 20;
+      }
+      const locLines = doc.splitTextToSize(`Localização: ${data.localizacao}`, 180);
+      doc.text(locLines, 15, yPosition);
+      yPosition += (locLines.length * 7);
+    }
+  }
+  
+  // Adiciona a localização se não foi adicionada antes (caso bairro não esteja preenchido)
+  if (data.localizacao && !data.dados['bairro']) {
+    if (yPosition > 270) {
+      doc.addPage();
+      yPosition = 20;
+    }
+    const locLines = doc.splitTextToSize(`Localização: ${data.localizacao}`, 180);
+    doc.text(locLines, 15, yPosition);
+    yPosition += (locLines.length * 7);
+  }
+  
+  // Adiciona as imagens antes do croqui
+  if (data.imagens && data.imagens.length > 0) {
+    doc.addPage();
+    yPosition = 20;
+    
+    doc.setFontSize(16);
+    doc.text("Imagens do Local", 105, yPosition, { align: 'center' });
+    yPosition += 15;
+    
+    for (const imgData of data.imagens) {
+      try {
+        const imgProps = doc.getImageProperties(imgData);
+        const pdfWidth = doc.internal.pageSize.getWidth() - 30;
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+        
+        // Verifica se a imagem cabe na página
+        if (yPosition + pdfHeight > doc.internal.pageSize.getHeight() - 20) {
+          doc.addPage();
+          yPosition = 20;
+        }
+        
+        doc.addImage(imgData, 'JPEG', 15, yPosition, pdfWidth, pdfHeight);
+        yPosition += pdfHeight + 10;
+      } catch (e) {
+        console.error("Erro ao adicionar imagem ao PDF:", e);
+      }
+    }
+  }
+  
+  // Adiciona nova página para o croqui
+  doc.addPage();
+  yPosition = 20;
+  
+  // Adiciona título do croqui
+  doc.setFontSize(16);
+  doc.text("Croqui Técnico", 105, yPosition, { align: 'center' });
+  yPosition += 15;
+  
+  // Adiciona a imagem do croqui
+  try {
+    const imgProps = doc.getImageProperties(data.imagem);
+    const pdfWidth = doc.internal.pageSize.getWidth() - 30;
+    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+    
+    // Verifica se a imagem cabe na página
+    if (pdfHeight > (doc.internal.pageSize.getHeight() - yPosition - 20)) {
+      // Redimensiona para caber na página mantendo proporção
+      const scaleFactor = (doc.internal.pageSize.getHeight() - yPosition - 20) / pdfHeight;
+      doc.addImage(data.imagem, 'PNG', 15, yPosition, pdfWidth * scaleFactor, pdfHeight * scaleFactor);
+    } else {
+      doc.addImage(data.imagem, 'PNG', 15, yPosition, pdfWidth, pdfHeight);
+    }
+  } catch (e) {
+    console.error("Erro ao adicionar imagem ao PDF:", e);
+    doc.text("Erro ao carregar o croqui técnico", 15, yPosition);
+  }
+  
+  // Salva o PDF com nome personalizado
+  doc.save(getNomeArquivo("completo") + ".pdf");
+});
+
+    // Enviar para o sistema
+    document.getElementById("uploadSystem").addEventListener("click", function() {
+      if (!window.currentReportData) {
+        alert("Gere o relatório primeiro antes de enviar.");
+        return;
+      }
+      
+      const data = window.currentReportData;
+      const btn = document.getElementById("uploadSystem");
+      const originalText = btn.textContent;
+      
+      // Mostra status de envio
+      btn.textContent = "Enviando...";
+      btn.disabled = true;
+      
+      // Cria um objeto com todos os dados para envio
+      const dadosParaEnvio = {
+        formulario: data.dados,
+        croqui: data.imagem,
+        nomeProprietario: data.nomeProprietario,
+        timestamp: new Date().toISOString()
+      };
+      
+      // Simulação de envio (substitua pelo código real)
+      setTimeout(() => {
+        console.log("Dados prontos para envio:", dadosParaEnvio);
+        alert(`Dados prontos para envio para o sistema!\nProprietário: ${data.nomeProprietario}`);
+        
+        // Restaura o botão
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }, 1500);
+    });
+
+    // Inicializa com a ferramenta de seleção
+    setTool('select');
+  </script>
+  
+  <!-- Adicione Font Awesome para ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script>
+// === Localização ===
+function obterLocalizacao() {
+  const info = document.getElementById("info-localizacao");
+  if (!navigator.geolocation) {
+    info.textContent = "Geolocalização não é suportada por este navegador.";
+    return;
+  }
+  info.textContent = "Obtendo localização...";
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      document.getElementById("localizacao-coordenadas").value = `${lat}, ${lng}`;
+      info.textContent = `Localização: ${lat}, ${lng}`;
+    },
+    (err) => {
+      info.textContent = "Não foi possível obter a localização.";
+    }
+  );
+}
+
+// Modifique o evento de mudança das imagens para armazenar as imagens em base64
+document.getElementById("imagens-local").addEventListener("change", function() {
+  const preview = document.getElementById("preview-imagens");
+  preview.innerHTML = "";
+  const files = this.files;
+  
+  // Armazena as imagens em base64 para uso posterior
+  window.uploadedImages = [];
+  
+  for (let i = 0; i < files.length; i++) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      // Adiciona ao array de imagens
+      window.uploadedImages.push(e.target.result);
+      
+      // Cria a visualização
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      img.style.maxWidth = "150px";
+      img.style.marginRight = "10px";
+      img.style.marginTop = "5px";
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(files[i]);
+  }
+});
+</script>
+</body>
+</html>
